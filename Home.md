@@ -6,9 +6,31 @@
 
 规则会持久化到[Apollo](https://ctripcorp.github.io/apollo/#/)
 
+# 快速开始
+
+# 设计
+
+如官方参考图
+
 ![](https://user-images.githubusercontent.com/9434884/53381986-a0b73f00-39ad-11e9-90cf-b49158ae4b6f.png)
+
+配置更新流程如下
 
 ```mermaid
 graph LR
-  a --> b
+  user --> |通过Web UI操作|dashboard
+  dashboard --> |通过Apollo Open Api放置app配置|Apollo
 ```
+
+app读取Sentinel数据源如下
+
+```mermaid
+graph LR
+  apollo --> |被读取|app
+```
+
+app只负责从Apollo上读取配置，读到什么就使用什么
+
+# 管理
+
+# 部署
