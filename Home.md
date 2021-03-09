@@ -6,6 +6,8 @@
 
 规则会持久化到[Apollo](https://ctripcorp.github.io/apollo/#/)
 
+每个接入的应用，会发送心跳到dashboard，但是不会从dashboard上读配置，只会从Apollo上读取自己的配置
+
 # 快速接入
 
 # 设计
