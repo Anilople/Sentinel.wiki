@@ -8,7 +8,40 @@
 
 每个接入的应用，会发送心跳到dashboard，但是不会从dashboard上读配置，只会从Apollo上读取自己的配置
 
+# 快速体验
+
+这里使用的是 https://github.com/ctripcorp/apollo 中提供的演示环境
+
+```properties
+apollo.meta = http://106.54.227.205:8080
+apollo.cluster = default
+```
+
+## 启动dashboard
+
+```bash
+git clone https://github.com/Anilople/Sentinel.git
+cd Sentinel/sentinel-dashboard
+mvn clean package -DskipTests
+cd target
+java -jar sentinel-dashboard*.jar
+```
+
+## 启动sentinel-demo-apollo
+
+```bash
+git clone https://github.com/Anilople/sentinel-demo-apollo.git
+cd sentinel-demo-apollo
+mvn clean package -DskipTests
+cd target
+java -jar sentinel-demo-apollo.jar
+```
+
+## 配置限流规则
+
 # 快速接入
+
+上面yan'shi
 
 # 设计
 
