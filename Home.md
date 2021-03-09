@@ -6,7 +6,7 @@
 
 规则会持久化到[Apollo](https://ctripcorp.github.io/apollo/#/)
 
-# 快速开始
+# 快速接入
 
 # 设计
 
@@ -32,6 +32,16 @@ graph LR
 app只负责从Apollo上读取配置，读到什么就使用什么
 
 # 管理
+
+在设计上利用了**公共的Namespace的配置能被任何项目读取**这个特性
+
+由于公共namespace容易重名，并且平时创建公共namespace时也会自动加上部门作为前缀
+
+所以在管理上，以部门为单位，一个部门一套sentinel dashboard
+
+所有这个部门下的应用，会直接使用这套sentinel dashboard
+
+sentinel dashboard在为其它项目创建公共的Namespace时，也会加入部门的名字
 
 # 部署
 
