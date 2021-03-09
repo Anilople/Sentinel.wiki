@@ -34,3 +34,18 @@ app只负责从Apollo上读取配置，读到什么就使用什么
 # 管理
 
 # 部署
+
+需要为dashboard在Apollo上创建一个项目
+
+![apollo create app](https://user-images.githubusercontent.com/15523186/110469343-7d830680-8114-11eb-9e1c-ed3b187823a8.png)
+
+这里的例子是，
+
+部门：PT
+AppId：sentinel
+
+其它的信息不重要
+
+这个项目会给sentinel的dashboard，以及其它需要使用sentinel的应用进行使用
+
+
