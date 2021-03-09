@@ -47,17 +47,138 @@ sentinel dashboard在为其它项目创建公共的Namespace时，也会加入�
 
 # 部署
 
+## 为dashboard在Apollo上创建项目
+
 需要为dashboard在Apollo上创建一个项目
 
 ![apollo create app](https://user-images.githubusercontent.com/15523186/110469343-7d830680-8114-11eb-9e1c-ed3b187823a8.png)
 
 这里的例子是，
 
-部门：PT
-AppId：sentinel
+* 部门：PT
+* AppId：sentinel
+
+部门PT只是一个示例，可以根据自己的需求换成其它部门
 
 其它的信息不重要
 
 这个项目会给sentinel的dashboard，以及其它需要使用sentinel的应用进行使用
 
+## 为dashboard在Apollo上创建Namespace
 
+这里只会使用properties格式的Namespace
+
+### application
+
+私有
+
+sentinel官方的dashboard配置，原封不动地放入
+
+```properties
+#spring settings
+spring.http.encoding.force = true
+spring.http.encoding.charset = UTF-8
+spring.http.encoding.enabled = true
+
+#cookie name setting
+server.servlet.session.cookie.name = sentinel_dashboard_cookie
+
+#logging settings
+logging.level.org.springframework.web = INFO
+logging.file = ${user.home}/logs/csp/sentinel-dashboard.log
+logging.pattern.file = %d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+#logging.pattern.console= %d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+
+#auth settings
+auth.filter.exclude-urls = /,/auth/login,/auth/logout,/registry/machine,/version
+auth.filter.exclude-url-suffixes = htm,html,js,css,map,ico,ttf,woff,png
+# If auth.enabled=false, Sentinel console disable login
+auth.enabled = true
+auth.username = sentinel
+auth.password = sentinel
+
+# Inject the dashboard version. It's required to enable
+# filtering in pom.xml for this resource file.
+sentinel.dashboard.version = 1.8.1
+```
+
+### custom
+
+私有
+
+自定义的dashboard配置
+
+```properties
+# 控制台UI左上角显示的内容
+sentinel.dashboard.version = 1.8.1Apollo分布式配置中心定制版
+# 需要操作Portal上的哪个环境
+env = DEV
+
+# portal地址
+sentinel.apollo.open.api.portal-url = http://106.54.227.205/
+# open api使用的token，需要从管理员处申请token并赋权到项目上
+sentinel.apollo.open.api.token = a610c865a7fae479cb40549f8cae540788f7d5f4
+# open api使用标记哪个用户操作了配置，推荐使用sentinel dashboard的负责人
+sentinel.apollo.open.api.operate-user = sentinel
+```
+
+需要修改
+
+
+### PT.sentinel
+
+公共
+
+dashboard以及每个接入的项目都要使用，前缀为`PT.`是因为部门是`PT`
+
+```properties
+spring.cloud.sentinel.transport.dashboard = localhost:8080
+sentinel.apollo.public.namespace-prefix = PT.sentinel.
+
+project.name = ${app.id}
+spring.cloud.sentinel.enabled = true
+spring.cloud.sentinel.eager = true
+
+sentinel.apollo.public.namespace-name = ${sentinel.apollo.public.namespace-prefix}${project.name}
+
+sentinel.apollo.public.suffix.FLOW = .sentinel.FLOW
+sentinel.apollo.public.suffix.DEGRADE = .sentinel.DEGRADE
+sentinel.apollo.public.suffix.PARAM_FLOW = .sentinel.PARAM_FLOW
+sentinel.apollo.public.suffix.SYSTEM = .sentinel.SYSTEM
+sentinel.apollo.public.suffix.AUTHORITY = .sentinel.AUTHORITY
+sentinel.apollo.public.suffix.GW_FLOW = .sentinel.GW_FLOW
+sentinel.apollo.public.suffix.GW_API_GROUP = .sentinel.GW_API_GROUP
+
+spring.cloud.sentinel.datasource.FLOW.apollo.namespace-name = ${sentinel.apollo.public.namespace-name}
+spring.cloud.sentinel.datasource.FLOW.apollo.rule-type = FLOW
+spring.cloud.sentinel.datasource.FLOW.apollo.flow-rules-key = ${project.name}${sentinel.apollo.public.suffix.FLOW}
+spring.cloud.sentinel.datasource.FLOW.apollo.default-flow-rule-value = []
+
+spring.cloud.sentinel.datasource.DEGRADE.apollo.namespace-name = ${sentinel.apollo.public.namespace-name}
+spring.cloud.sentinel.datasource.DEGRADE.apollo.rule-type = DEGRADE
+spring.cloud.sentinel.datasource.DEGRADE.apollo.flow-rules-key = ${project.name}${sentinel.apollo.public.suffix.DEGRADE}
+spring.cloud.sentinel.datasource.DEGRADE.apollo.default-flow-rule-value = []
+
+spring.cloud.sentinel.datasource.PARAM_FLOW.apollo.namespace-name = ${sentinel.apollo.public.namespace-name}
+spring.cloud.sentinel.datasource.PARAM_FLOW.apollo.rule-type = PARAM_FLOW
+spring.cloud.sentinel.datasource.PARAM_FLOW.apollo.flow-rules-key = ${project.name}${sentinel.apollo.public.suffix.PARAM_FLOW}
+spring.cloud.sentinel.datasource.PARAM_FLOW.apollo.default-flow-rule-value = []
+
+spring.cloud.sentinel.datasource.SYSTEM.apollo.namespace-name = ${sentinel.apollo.public.namespace-name}
+spring.cloud.sentinel.datasource.SYSTEM.apollo.rule-type = SYSTEM
+spring.cloud.sentinel.datasource.SYSTEM.apollo.flow-rules-key = ${project.name}${sentinel.apollo.public.suffix.SYSTEM}
+spring.cloud.sentinel.datasource.SYSTEM.apollo.default-flow-rule-value = []
+
+spring.cloud.sentinel.datasource.AUTHORITY.apollo.namespace-name = ${sentinel.apollo.public.namespace-name}
+spring.cloud.sentinel.datasource.AUTHORITY.apollo.rule-type = AUTHORITY
+spring.cloud.sentinel.datasource.AUTHORITY.apollo.flow-rules-key = ${project.name}${sentinel.apollo.public.suffix.AUTHORITY}
+spring.cloud.sentinel.datasource.AUTHORITY.apollo.default-flow-rule-value = []
+```
+
+需要修改的地方有
+```properties
+# dashboard的地址
+spring.cloud.sentinel.transport.dashboard = localhost:8080
+# 为每个项目创建的公共Namespace都会使用这个前缀
+sentinel.apollo.public.namespace-prefix = PT.sentinel.
+```
