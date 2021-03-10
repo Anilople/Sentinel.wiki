@@ -27,6 +27,12 @@ cd target
 java -jar sentinel-dashboard*.jar
 ```
 
+访问http://localhost:8080并登录
+
+![实时监控](https://user-images.githubusercontent.com/15523186/110650364-7122aa80-81f5-11eb-8110-dee7f8f0af58.png)
+
+可以看到dashboard对自己的实时监控
+
 ## 启动sentinel-demo-apollo
 
 ```bash
@@ -36,6 +42,8 @@ mvn clean package -DskipTests
 cd target
 java -jar sentinel-demo-apollo.jar
 ```
+
+
 
 ## 配置限流规则
 
