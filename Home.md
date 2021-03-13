@@ -119,7 +119,7 @@ sentinel dashboard在为其它项目创建公共的Namespace时，也会加入�
 
 其它的信息不重要
 
-这个项目会给sentinel的dashboard，以及其它需要使用sentinel的应用进行使用
+这个项目会给sentinel的dashboard使用
 
 ## 为dashboard在Apollo上创建Namespace
 
